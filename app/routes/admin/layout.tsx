@@ -1,37 +1,29 @@
 import { Link, Outlet } from 'react-router';
 import { Package, Plus, LayoutDashboard } from 'lucide-react';
+import '~/styles/admin-layout.css';
 
 export default function AdminLayout() {
   return (
-    <div className="space-y-8">
-      <div className="bg-gradient-to-r from-slate-800 to-slate-700 text-white p-8 rounded-xl">
-        <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
-        <p className="text-slate-200">Manage your e-commerce store</p>
+    <div className="admin-layout">
+      <div className="admin-header">
+        <h1 className="admin-title">Admin Dashboard</h1>
+        <p className="admin-subtitle">Manage your e-commerce store</p>
       </div>
 
-      <div className="grid md:grid-cols-4 gap-4">
-        <Link
-          to="/admin"
-          className="bg-white p-4 rounded-lg border border-gray-200 hover:shadow-md transition-all flex items-center space-x-3"
-        >
-          <LayoutDashboard className="w-5 h-5 text-blue-600" />
-          <span className="font-medium text-gray-900">Dashboard</span>
+      <div className="admin-nav-grid">
+        <Link to="/admin" className="admin-nav-card">
+          <LayoutDashboard className="admin-icon blue" />
+          <span className="admin-nav-label">Dashboard</span>
         </Link>
 
-        <Link
-          to="/admin/products"
-          className="bg-white p-4 rounded-lg border border-gray-200 hover:shadow-md transition-all flex items-center space-x-3"
-        >
-          <Package className="w-5 h-5 text-blue-600" />
-          <span className="font-medium text-gray-900">Products</span>
+        <Link to="/admin/products" className="admin-nav-card">
+          <Package className="admin-icon blue" />
+          <span className="admin-nav-label">Products</span>
         </Link>
 
-        <Link
-          to="/admin/products/new"
-          className="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition-all flex items-center space-x-3"
-        >
-          <Plus className="w-5 h-5" />
-          <span className="font-medium">Add Product</span>
+        <Link to="/admin/products/new" className="admin-nav-card primary">
+          <Plus className="admin-icon white" />
+          <span className="admin-nav-label white">Add Product</span>
         </Link>
       </div>
 

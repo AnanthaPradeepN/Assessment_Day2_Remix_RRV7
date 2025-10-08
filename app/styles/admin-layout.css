@@ -1,0 +1,89 @@
+/* Layout wrapper */
+.admin-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header section */
+.admin-header {
+  background: linear-gradient(to right, #7a8daa, #334155);
+  color: white;
+  padding: 2rem;
+  border-radius: 1rem;
+}
+
+.admin-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.admin-subtitle {
+  color: #cbd5e1;
+}
+
+/* Navigation grid */
+.admin-nav-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .admin-nav-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Navigation card */
+.admin-nav-card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.admin-nav-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Primary action card */
+.admin-nav-card.primary {
+  background: linear-gradient(to right, #7a8daa, #334155);
+  color: white;
+  border: none;
+}
+
+.admin-nav-card.primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Icon styles */
+.admin-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.admin-icon.blue {
+  color: #2563eb;
+}
+
+.admin-icon.white {
+  color: white;
+}
+
+/* Label styles */
+.admin-nav-label {
+  font-weight: 500;
+  color: #4d5c7e;
+}
+
+.admin-nav-label.white {
+  color: white;
+}

@@ -22,6 +22,7 @@ export type Product = {
   created_at: string;
 };
 
+
 export type CartItem = {
   id: string;
   user_id: string;
