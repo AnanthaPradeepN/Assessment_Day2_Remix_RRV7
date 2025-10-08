@@ -1,8 +1,9 @@
 import { Link, useLoaderData, useSearchParams } from 'react-router';
 import type { Route } from './+types/index';
-import { supabase, type Product } from '~/lib/supabase';
+import { getSupabaseClient, type Product } from '~/lib/supabase';
 
 export async function loader({ request }: Route.LoaderArgs) {
+  const supabase = getSupabaseClient();
   const url = new URL(request.url);
   const category = url.searchParams.get('category');
 

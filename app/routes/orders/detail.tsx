@@ -1,9 +1,10 @@
 import { useLoaderData, Link } from 'react-router';
 import type { Route } from './+types/detail';
-import { supabase } from '~/lib/supabase';
+import { getSupabaseClient } from '~/lib/supabase';
 import { ArrowLeft, Package } from 'lucide-react';
 
 export async function loader({ params }: Route.LoaderArgs) {
+  const supabase = getSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {

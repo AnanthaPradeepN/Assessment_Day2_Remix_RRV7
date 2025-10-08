@@ -1,9 +1,10 @@
 import { useLoaderData } from 'react-router';
 import type { Route } from './+types/index';
-import { supabase } from '~/lib/supabase';
+import { getSupabaseClient } from '~/lib/supabase';
 import { Package, ShoppingCart, DollarSign } from 'lucide-react';
 
 export async function loader() {
+  const supabase = getSupabaseClient();
   const [
     { count: productCount },
     { data: products },

@@ -1,9 +1,10 @@
 import { useLoaderData, Link } from 'react-router';
 import type { Route } from './+types/index';
-import { supabase, type Order } from '~/lib/supabase';
+import { getSupabaseClient, Order } from '~/lib/supabase';
 import { Package, ChevronRight } from 'lucide-react';
 
 export async function loader() {
+  const supabase = getSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
@@ -24,6 +25,7 @@ export async function loader() {
 }
 
 export default function OrdersIndex({ loaderData }: Route.ComponentProps) {
+  
   const { orders, user } = loaderData;
 
   if (!user) {

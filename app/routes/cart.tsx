@@ -1,9 +1,10 @@
 import { redirect, useLoaderData, Form, Link, useNavigation } from 'react-router';
 import type { Route } from './+types/cart';
-import { supabase, type CartItem } from '~/lib/supabase';
+import { getSupabaseClient, type CartItem } from '~/lib/supabase';
 import { Trash2, ShoppingBag } from 'lucide-react';
 
 export async function loader() {
+  const supabase = getSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
@@ -30,6 +31,7 @@ export async function loader() {
 }
 
 export async function action({ request }: Route.ActionArgs) {
+  const supabase = getSupabaseClient();
   const formData = await request.formData();
   const intent = formData.get('intent');
   const cartItemId = formData.get('cartItemId');

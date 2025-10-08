@@ -1,5 +1,5 @@
 import { Link, Outlet, useNavigation } from 'react-router';
-import { ShoppingCart, Store, Package } from 'lucide-react';
+import { ShoppingCart, Store } from 'lucide-react';
 
 export default function Layout() {
   const navigation = useNavigation();

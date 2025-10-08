@@ -1,9 +1,10 @@
 import { redirect, useLoaderData, Form, useNavigation } from 'react-router';
 import type { Route } from './+types/checkout';
-import { supabase } from '~/lib/supabase';
+import { getSupabaseClient } from '~/lib/supabase';
 import { CreditCard, Lock } from 'lucide-react';
 
 export async function loader() {
+  const supabase = getSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
@@ -30,6 +31,7 @@ export async function loader() {
 }
 
 export async function action({ request }: Route.ActionArgs) {
+  const supabase = getSupabaseClient();
   const formData = await request.formData();
   const shipping_address = formData.get('shipping_address') as string;
 

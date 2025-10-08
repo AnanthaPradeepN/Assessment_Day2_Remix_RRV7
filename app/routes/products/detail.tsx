@@ -1,10 +1,11 @@
 import { redirect, useLoaderData, Form, useNavigation } from 'react-router';
 import type { Route } from './+types/detail';
-import { supabase, type Product } from '~/lib/supabase';
+import {  getSupabaseClient, type Product } from '~/lib/supabase';
 import { ShoppingCart, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router';
 
 export async function loader({ params }: Route.LoaderArgs) {
+  const supabase = getSupabaseClient();
   const { data: product, error } = await supabase
     .from('products')
     .select('*')
@@ -19,6 +20,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export async function action({ request, params }: Route.ActionArgs) {
+  const supabase = getSupabaseClient();
   const formData = await request.formData();
   const quantity = parseInt(formData.get('quantity') as string) || 1;
 

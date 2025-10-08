@@ -1,10 +1,10 @@
 import { redirect, Form, useNavigation, useActionData } from 'react-router';
 import type { Route } from './+types/new';
-import { supabase } from '~/lib/supabase';
-import { ArrowLeft } from 'lucide-react';
+import { getSupabaseClient } from '~/lib/supabase';import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router';
 
 export async function action({ request }: Route.ActionArgs) {
+  const supabase = getSupabaseClient();
   const formData = await request.formData();
 
   const name = formData.get('name') as string;
